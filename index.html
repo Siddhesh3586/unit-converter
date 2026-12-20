@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaapDost — Unit Converter | Inch ho ya kilo, naap pakka</title>
+<meta name="description" content="NaapDost converts length, weight, temperature, area, volume, speed, data and time instantly — with quick presets, conversion tables, favourites and history. Free, in-browser, no sign-up.">
+<meta property="og:title" content="NaapDost — Unit Converter">
+<meta property="og:description" content="Inch ho ya kilo, naap pakka. 8 categories, 60+ units, instant two-way conversion.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4a38'/%3E%3Crect x='8' y='24' width='48' height='16' rx='3' fill='%23f2c14e'/%3E%3Cpath d='M16 24v8M26 24v6M36 24v8M46 24v6' stroke='%231d4a38' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">📏</span><span>Naap<em>Dost</em></span></div>
+  <button id="themeBtn" class="ghost" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="kicker">Unit converter · 8 categories · 60+ units</p>
+    <h1>Inch ho ya kilo,<br><span class="hl">naap pakka.</span></h1>
+    <p class="sub">Length, weight, temperature, area, volume, speed, data aur time — sab conversion ek hi jagah, bina calculator khole. Type karo, jawab turant.</p>
+    <div class="stats" aria-label="Highlights">
+      <div><b data-count="8">0</b><span>categories</span></div>
+      <div><b data-count="63">0</b><span>units</span></div>
+      <div><b data-count="100">0</b><span>% in-browser</span></div>
+    </div>
+  </section>
+
+  <section class="card reveal" aria-label="Converter">
+    <div id="cats" class="cats" role="tablist" aria-label="Category"></div>
+
+    <div class="grid">
+      <label class="field">
+        <span>Value</span>
+        <input id="value" type="number" inputmode="decimal" value="1" step="any" aria-label="Value to convert">
+      </label>
+      <label class="field">
+        <span>From</span>
+        <select id="from" aria-label="From unit"></select>
+      </label>
+      <button id="swap" class="swap" type="button" aria-label="Swap units" title="Swap">⇄</button>
+      <label class="field">
+        <span>To</span>
+        <select id="to" aria-label="To unit"></select>
+      </label>
+    </div>
+
+    <div class="quick" id="quick" aria-label="Quick values"></div>
+
+    <div class="result" aria-live="polite">
+      <p class="eq" id="equation">—</p>
+      <p class="big"><span id="result">—</span> <small id="resultUnit"></small></p>
+      <p class="formula" id="formula"></p>
+      <div class="actions">
+        <button id="copyBtn" type="button" class="btn">📋 Copy result</button>
+        <button id="favBtn" type="button" class="btn soft">★ Save pair</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="card reveal">
+      <h2>⚡ Common conversions</h2>
+      <p class="note">Ek tap mein ready-made hisaab.</p>
+      <div id="presets" class="presets"></div>
+    </div>
+    <div class="card reveal">
+      <h2>📋 Conversion table</h2>
+      <p class="note" id="tableNote"></p>
+      <div class="tablewrap"><table><thead><tr><th id="thFrom"></th><th id="thTo"></th></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="card reveal">
+      <h2>★ Saved pairs</h2>
+      <p class="note">Roz wale conversion, ek tap door. Browser mein save hote hain.</p>
+      <div id="favs" class="list"></div>
+    </div>
+    <div class="card reveal">
+      <div class="rowhead"><h2>🕘 Recent</h2><button id="clearHist" type="button" class="ghost small">Clear</button></div>
+      <p class="note">Tumhare pichhle conversions — tap karke wapas lao.</p>
+      <div id="history" class="list"></div>
+    </div>
+  </section>
+
+  <section class="card reveal tips">
+    <h2>🧠 Yaad rakhne wale naap</h2>
+    <ul>
+      <li><b>1 inch = 2.54 cm</b> — phone screen, TV, kapda: sab yahin se.</li>
+      <li><b>1 acre = 43,560 sq ft</b> — plot dekhte waqt kaam aayega.</li>
+      <li><b>°F = °C × 9/5 + 32</b> — 37°C matlab 98.6°F, bukhaar wali line.</li>
+      <li><b>1 GB = 1,000 MB</b> (storage companies aise ginati hain; computer 1,024 se).</li>
+    </ul>
+  </section>
+</main>
+
+<footer>NaapDost · Sab hisaab tumhare browser mein hota hai — kuch upload nahi hota.</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
